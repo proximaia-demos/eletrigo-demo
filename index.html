@@ -177,6 +177,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--bg
   .pin-bar{display:none}
 }
 
+@media(max-width:700px){.pin-tag{top:8.5vh}}
+@media(max-width:760px){.hero-media img{aspect-ratio:9/10}.hero-logo{top:78px;width:64px}}
 </style>
 </head>
 <body>
@@ -284,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--bg
       <p>Fotos reais publicadas pela loja no Instagram.</p>
     </div>
   </div>
-  <div class="marquee reveal" id="mq">
+  <div class="marquee" id="mq">
     <figure class="mq-it"><img src="img/c1.webp" alt="Cliente EletriGo com a moto elétrica na loja" width="600" height="800" loading="lazy"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
     <figure class="mq-it"><img src="img/c2.webp" alt="Cliente com a Tank G4 vermelha" width="600" height="800" loading="lazy"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
     <figure class="mq-it"><img src="img/c3.webp" alt="Cliente EletriGo com a Tank M16" width="600" height="800" loading="lazy"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
@@ -385,7 +387,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--bg
     var r=hero.getBoundingClientRect();
     var total=r.height-window.innerHeight;
     var p=Math.min(1,Math.max(0,-r.top/total));
-    var w=340+(Math.min(window.innerWidth,1120)-340)*p;
+    var mob=window.innerWidth<=760;var b=mob?Math.min(270,window.innerWidth*0.68):340;var m=mob?window.innerWidth*0.82:Math.min(window.innerWidth,1120);var w=b+(m-b)*p;
     media.style.width=w+'px';
     media.style.borderRadius=(24-14*p)+'px';
     media.style.transform='scale('+(1+p*0.02)+')';
